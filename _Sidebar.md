@@ -2,7 +2,6 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
-- [Choose your language](Languages)
 - [Tutorial](Tutorial)
 - [Language Reference](Language-Reference)
 

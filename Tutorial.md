@@ -1,7 +1,5 @@
 # VO4 Language Tutorial
 
-[Getting Started in other languages](Languages)
-
 [Home](Home) · [Getting Started](Getting-Started) · [Language Reference](Language-Reference)
 
 Follow the chapters in order or jump to a topic. Implemented chapters explain the syntax and behavior, supply a runnable program or workflow, and include restrictions, common mistakes, exercises, and a summary. Planned chapters are identified in the course outline.

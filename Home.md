@@ -6,7 +6,7 @@ VO4 is a compiled programming language with UTF-8 source and deterministic objec
 
 | If you want to… | Go to |
 | --- | --- |
-| Install VO4 and run your first program | [Getting Started](Getting-Started) · [Choose your language](Languages) |
+| Install VO4 and run your first program | [Getting Started](Getting-Started) |
 | Learn VO4 in order | [Tutorial](Tutorial) |
 | Look up syntax or behavior | [Language Reference](Language-Reference) |
 

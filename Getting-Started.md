@@ -1,7 +1,5 @@
 # Getting Started
 
-[Choose your language](Languages)
-
 [Tutorial](Tutorial) · [Home](Home) · [Language Reference](Language-Reference)
 
 VO4 is an experimental language for learning and building small compiled programs. Source code compiles to C, and managed objects use deterministic ownership. The examples below introduce the compiler, basic syntax, and the building blocks used throughout the course.
