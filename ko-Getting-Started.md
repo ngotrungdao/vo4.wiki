@@ -1,6 +1,6 @@
 # VO4 시작하기
 
-[English](Getting-Started) · [Español](es-Getting-Started) · [Tiếng Việt](vi-Getting-Started) · [Français](fr-Getting-Started) · [简体中文](zh-hans-Getting-Started) · [日本語](ja-Getting-Started) · [한국어](ko-Getting-Started) · [Русский](ru-Getting-Started) · [Deutsch](de-Getting-Started)
+[언어 선택](Languages)
 
 [VO4](https://github.com/ngotrungdao/vo4) · [전체 강좌(영어)](Tutorial)
 

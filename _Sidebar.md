@@ -1,17 +1,15 @@
-**VO4**
+**VO4 Documentation**
 
 - [Home](Home)
+- [Getting Started](Getting-Started)
+- [Choose your language](Languages)
 - [Tutorial](Tutorial)
 - [Language Reference](Language-Reference)
 
-**Getting Started**
+**Common tasks**
 
-- [English](Getting-Started)
-- [Español](es-Getting-Started)
-- [Tiếng Việt](vi-Getting-Started)
-- [Français](fr-Getting-Started)
-- [简体中文](zh-hans-Getting-Started)
-- [日本語](ja-Getting-Started)
-- [한국어](ko-Getting-Started)
-- [Русский](ru-Getting-Started)
-- [Deutsch](de-Getting-Started)
+- [Work with files](File-IO)
+- [Handle exceptions](Chapter-39-Error-Handling)
+- [Import a module](Chapter-40-Imports-and-Modules)
+- [Build a package](Chapter-40a-Packages)
+- [Call C code](Chapter-46-C-Interoperability)

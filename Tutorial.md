@@ -1,6 +1,6 @@
 # VO4 Language Tutorial
 
-[English](Getting-Started) · [Español](es-Getting-Started) · [Tiếng Việt](vi-Getting-Started) · [Français](fr-Getting-Started) · [简体中文](zh-hans-Getting-Started) · [日本語](ja-Getting-Started) · [한국어](ko-Getting-Started) · [Русский](ru-Getting-Started) · [Deutsch](de-Getting-Started)
+[Getting Started in other languages](Languages)
 
 [Home](Home) · [Getting Started](Getting-Started) · [Language Reference](Language-Reference)
 
