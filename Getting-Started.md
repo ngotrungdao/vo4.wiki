@@ -1,5 +1,7 @@
 # Getting Started
 
+[English](Getting-Started) · [Español](es-Getting-Started) · [Tiếng Việt](vi-Getting-Started) · [Français](fr-Getting-Started) · [简体中文](zh-hans-Getting-Started) · [日本語](ja-Getting-Started) · [한국어](ko-Getting-Started) · [Русский](ru-Getting-Started) · [Deutsch](de-Getting-Started)
+
 [Tutorial](Tutorial) · [Home](Home) · [Language Reference](Language-Reference)
 
 VO4 is an experimental language for learning and building small compiled programs. Source code compiles to C, and managed objects use deterministic ownership. The examples below introduce the compiler, basic syntax, and the building blocks used throughout the course.
@@ -31,6 +33,40 @@ if ($LASTEXITCODE -eq 0) { & .\hello.exe }
 ```
 
 The program prints `Chào Bình!`. Execution starts at `void main()`. Local value names use the `v_` prefix. Backtick strings evaluate expressions inside `${...}`, and `print` writes a line.
+
+## Book checkout at the library
+
+Save the following program as `hello-en.vo4` in the repository root. The library lends three books and their checkout period is 14 days. Use UTF-8 encoding.
+
+```vo4
+void main() {
+    string v_josé_martí_library = "José Martí Library";
+    int64 v_books = 3;
+    int64 v_days = 14;
+    print(`Library: ${v_josé_martí_library}`);
+    print(`Books: ${v_books} · Days: ${v_days}`);
+}
+```
+
+### Build and run
+
+```powershell
+& .\dist\vo4c.exe .\hello-en.vo4
+if ($LASTEXITCODE -eq 0) { & .\hello-en.exe }
+```
+
+### Expected output
+
+```text
+Library: José Martí Library
+Books: 3 · Days: 14
+```
+
+The program starts at `void main()`. The `v_` prefix marks a value variable. Text after the prefix can contain UTF-8 letters, as in `v_café_name`. Backticks enclose a string template, and `${...}` inserts a value into that template.
+
+### Try it
+
+Change the book count or the number of days, rebuild, and check both lines.
 
 ## 3. Add a function and a loop
 

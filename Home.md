@@ -1,5 +1,7 @@
 # VO4 Wiki
 
+[English](Getting-Started) · [Español](es-Getting-Started) · [Tiếng Việt](vi-Getting-Started) · [Français](fr-Getting-Started) · [简体中文](zh-hans-Getting-Started) · [日本語](ja-Getting-Started) · [한국어](ko-Getting-Started) · [Русский](ru-Getting-Started) · [Deutsch](de-Getting-Started)
+
 VO4 is an experimental programming language. The compiler translates `.vo4` source to C. The repository documents Windows builds and an experimental Linux workflow.
 
 - [Tutorial](Tutorial) organizes the course from installation and your first program through ownership, advanced features, and practical projects.
