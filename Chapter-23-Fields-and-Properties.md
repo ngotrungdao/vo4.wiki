@@ -8,7 +8,7 @@ Fields store per-instance state. Static fields belong to a class.
 
 ## Syntax
 
-```vo4
+```meo
 int64 v_value;
 Node w_peer;
 Node e_child;
@@ -16,9 +16,10 @@ Node e_child;
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class Nút {
     int64 v_giá_trị;
     Nút e_con;
@@ -54,7 +55,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -74,11 +75,11 @@ An embedded field becomes present after construction and absent after removal. E
 
 ## Rules and restrictions
 
-Value fields hold values, weak fields observe, and embedded fields own. A static strong field is a class-level root.
+Value fields hold values, weak fields observe, and embedded fields own. Instance object fields use `w_` or `e_`. A strong instance field is rejected. A static strong field is the class-level ownership exception and must start from fresh construction.
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Classes#fields-and-methods). Add a static strong collection field and an embedded field to the same class. Trace which one is tied to the class and which is tied to the instance. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/06_embedded).
+Continue with [the extended examples and rules](Classes#fields-and-methods). Add a static strong collection field and an embedded field to the same class. Trace which one is tied to the class and which is tied to the instance. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/06_embedded).
 
 ## Common mistakes
 

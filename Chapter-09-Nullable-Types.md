@@ -8,7 +8,8 @@ Nullable values represent either a present value or absence.
 
 ## Syntax
 
-```vo4
+```meo
+import std.console { print };
 int64? v_score;
 v_score = 0;
 print(v_score ?? 5);
@@ -16,9 +17,10 @@ print(v_score ?? 5);
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 string? tìm_tên(bool v_tìm_thấy) {
     if (v_tìm_thấy) {
         return `Mực`;
@@ -42,7 +44,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -65,7 +67,7 @@ T? can hold null for supported value types. Zero, false, and empty text count as
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Variables-and-Types#defaults-null-and-explicit-conversion). Store a nullable value in a map and compare `containsKey` with an indexed lookup. A present key can have a null payload. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/14_nullable_values).
+Continue with [the extended examples and rules](Variables-and-Types#defaults-null-and-explicit-conversion). Store a nullable value in a map and compare `containsKey` with an indexed lookup. A present key can have a null payload. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/14_nullable_values).
 
 ## Common mistakes
 

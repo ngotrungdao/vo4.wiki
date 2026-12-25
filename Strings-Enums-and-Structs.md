@@ -6,7 +6,8 @@
 
 A `string` is an immutable UTF-8 value. Double quotes delimit plain text. Backticks delimit templates, which evaluate expressions inside `${...}`. Assign a new string to replace a variable's value.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     string v_name = "Bình";
     string v_message = `  Hello, ${v_name}!  `;
@@ -32,7 +33,8 @@ A character can occupy multiple UTF-8 bytes. Use code-point indexes with `slice(
 
 An enum is a value type with named choices. Declare a representation after `:` if needed. Members can have explicit numbers, and later ordinary enum members can advance automatically. Use `Type.Member` to name a value. A switch expression can map all members to another value.
 
-```vo4
+```meo
+import std.console { print };
 enum Status : uint8 {
     Pending = 1,
     Running,
@@ -58,13 +60,14 @@ Working
 2
 ```
 
-An enum switch without a catch-all must cover all possibilities. Use the checked enum conversion APIs to interpret external numeric values. Flags represent combinations and have their own membership operations. See [enums and switch](https://github.com/ngotrungdao/vo4/blob/main/docs/design/syntax.md#enums-and-switch) and the [flags example](https://github.com/ngotrungdao/vo4/tree/main/examples/64_flags).
+An enum switch without a catch-all must cover all possibilities. Use the checked enum conversion APIs to interpret external numeric values. Flags represent combinations and have their own membership operations. See [enums and switch](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/syntax.md#enums-and-switch) and the [flags example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/64_flags).
 
 ## Structs
 
 A struct groups values into a single value type. With no custom constructor, pass fields in declaration order to `TypeName(...)`. A struct assignment copies the fields. Its methods use `this.`. The compiler infers whether a method mutates the receiver from its body.
 
-```vo4
+```meo
+import std.console { print };
 struct Point {
     int64 v_column;
 

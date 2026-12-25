@@ -8,16 +8,17 @@ A struct groups fields into one value. Assignment, arguments, and returns copy t
 
 ## Syntax
 
-```vo4
+```meo
 struct Point { int64 v_x; int64 v_y; }
 Point v_point = Point(1, 2);
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 struct Điểm {
     int64 _v_x;
 
@@ -45,7 +46,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -65,7 +66,7 @@ Fields may hold supported values, including nested structs and strings. Mutation
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Strings-Enums-and-Structs#structs). Add a string field to a struct, copy it, and replace just the copied string. This exercises managed fields while preserving value semantics. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/17_struct_methods).
+Continue with [the extended examples and rules](Strings-Enums-and-Structs#structs). Add a string field to a struct, copy it, and replace just the copied string. This exercises managed fields while preserving value semantics. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/17_struct_methods).
 
 ## Common mistakes
 

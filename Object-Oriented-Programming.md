@@ -2,15 +2,16 @@
 
 [Home](Home) · [Tutorial](Tutorial) · [Language Reference](Language-Reference)
 
-Each example is a separate program. Save it as a UTF-8 `.vo4` file and compile it as shown in the [Tutorial](Tutorial).
+Each example is a separate program. Save it as a UTF-8 `.meo` file and compile it as shown in the [Tutorial](Tutorial).
 
 See [Classes](Classes) for declaration and member rules and [Inheritance and Interfaces](Inheritance-and-Interfaces) for constructor chaining, overrides, and casts.
 
 ## Class with a constructor, private fields, and methods
 
-The constructor initializes the fields through `this.`. After construction, class methods use `this?.` to read and write them. The caller uses `s_dog.describe()` because `s_dog` owns the object. The weak alias uses `?.` and expires at the end of the block. Adapted from the [class methods](https://github.com/ngotrungdao/vo4/tree/main/examples/09_class_methods) and [constructors](https://github.com/ngotrungdao/vo4/tree/main/examples/10_constructors) samples.
+The constructor initializes the fields through `this.`. After construction, class methods use `this?.` to read and write them. The caller uses `s_dog.describe()` because `s_dog` owns the object. The weak alias uses `?.` and expires at the end of the block. Adapted from the [class methods](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/09_class_methods) and [constructors](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/10_constructors) samples.
 
-```vo4
+```meo
+import std.console { print };
 class Dog {
     string _v_name;
     int64 _v_age;
@@ -52,9 +53,10 @@ expired
 
 ## Inheritance and virtual dispatch
 
-A derived class uses `extends`. Call `super(...)` first to initialize the base part, then initialize derived fields. The base marks `describe` virtual and the derived class overrides it with a matching signature. Calling through an `Animal` reference still runs the `Dog` implementation. Adapted from the [inheritance](https://github.com/ngotrungdao/vo4/tree/main/examples/11_inheritance) and [virtual methods](https://github.com/ngotrungdao/vo4/tree/main/examples/12_virtual_methods) samples.
+A derived class uses `extends`. Call `super(...)` first to initialize the base part, then initialize derived fields. The base marks `describe` virtual and the derived class overrides it with a matching signature. Calling through an `Animal` reference still runs the `Dog` implementation. Adapted from the [inheritance](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/11_inheritance) and [virtual methods](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/12_virtual_methods) samples.
 
-```vo4
+```meo
+import std.console { print };
 class Animal {
     protected string v_name;
 
@@ -95,9 +97,10 @@ Mực, age 3
 
 ## Abstract class with shared behavior
 
-An abstract base can hold state, define concrete methods, and require subclasses to implement methods. Here both subclasses inherit `describe()`, which calls their own `sound()`. Construct a concrete subclass such as `Dog` or `Cat`. Adapted from the [abstract classes and interfaces sample](https://github.com/ngotrungdao/vo4/tree/main/examples/13_abstract_interfaces).
+An abstract base can hold state, define concrete methods, and require subclasses to implement methods. Here both subclasses inherit `describe()`, which calls their own `sound()`. Construct a concrete subclass such as `Dog` or `Cat`. Adapted from the [abstract classes and interfaces sample](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/13_abstract_interfaces).
 
-```vo4
+```meo
+import std.console { print };
 abstract class Animal {
     protected string v_name;
 
@@ -139,9 +142,10 @@ Mimi: meow
 
 ## Interfaces and interface-typed parameters
 
-An interface declares signatures. Classes declare conformance explicitly with `implements`, and a class can implement several interfaces. `announce` accepts a weak `Speaker` parameter, so it works with either implementation while the caller keeps ownership. Adapted from the [interface tests](https://github.com/ngotrungdao/vo4/blob/main/tests/fixtures/abstract_interfaces.vo4).
+An interface declares signatures. Classes declare conformance explicitly with `implements`, and a class can implement several interfaces. `announce` accepts a weak `Speaker` parameter, so it works with either implementation while the caller keeps ownership. Adapted from the [interface tests](https://github.com/ngotrungdao/meo/blob/deepseek_work/tests/fixtures/abstract_interfaces.meo).
 
-```vo4
+```meo
+import std.console { print };
 interface Named {
     string name();
 }

@@ -4,7 +4,7 @@
 
 ## Introduction
 
-A regression test checks a concrete behavior, such as a result, diagnostic, or cleanup invariant.
+A regression test checks a concrete behavior, such as a result, diagnostic, or cleanup invariant. Project commands for create, run, debug, and check are described in [Developer commands](Developer-Commands). `meo check` is not implemented. `meo debug --dap` starts a debug adapter session for an application package. No language server is included yet. A future LSP is meant to reuse the compiler's check-only analysis API.
 
 ## Syntax
 
@@ -15,9 +15,10 @@ python tests/harness/run.py --test-case weak_returns weak_returns_fault
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 string? tìm_tên(bool v_tìm_thấy) {
     if (v_tìm_thấy) {
         return `Mực`;
@@ -41,7 +42,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -64,7 +65,7 @@ Run named checks from the repo. Compiler fixtures distinguish accepted programs,
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Native-Interoperability-and-Development#testing-and-debugging). Use the `--test-case` workflow for a named weak-return fixture and run the full harness separately when testing rejection fixtures. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/14_nullable_values).
+Continue with [the extended examples and rules](Native-Interoperability-and-Development#testing-and-debugging). Use the `--test-case` workflow for a named weak-return fixture and run the full harness separately when testing rejection fixtures. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/14_nullable_values).
 
 ## Common mistakes
 

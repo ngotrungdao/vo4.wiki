@@ -4,11 +4,11 @@
 
 ## Introduction
 
-Core values include int64, float32, float64, bool, and immutable UTF-8 string.
+Ordinary values include fixed-width integers, floating-point numbers, `bool`, `char4`, and immutable UTF-8 strings.
 
 ## Syntax
 
-```vo4
+```meo
 int64 v_n = 42;
 float32 v_ratio = 0.5;
 bool v_ready = true;
@@ -16,23 +16,24 @@ bool v_ready = true;
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
-void main() { print("Hello, VO4!"); }
+```meo
+import std.console { print };
+void main() { print("Hello, Meo!"); }
 ```
 
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
 Expected output:
 
 ```text
-Hello, VO4!
+Hello, Meo!
 ```
 
 ## Behavior and semantics
@@ -41,11 +42,11 @@ The sample uses typed integer and floating-point variables and a Boolean to repr
 
 ## Rules and restrictions
 
-Integer literals default to int64 and floating-point literals to float64 without a more specific numeric context. Enum representations and external C types have separate rules.
+Integer literals default to int64 and floating-point literals to float64 without a more specific numeric context. The implemented scalar set is `bool`, `int8`, `int16`, `int32`, `int64`, `uint8`, `uint16`, `uint32`, `uint64`, `float32`, `float64`, and `char4`. Enum representations and external C types have separate rules. Integer arithmetic is checked.
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Variables-and-Types). Convert an `int64` to `float64` with `toFloat64()` and divide by `2.0`. Compare that with `:` on two integer operands.
+Continue with [the extended examples and rules](Variables-and-Types). Convert an `int64` to `float64` with `toFloat64()` and divide by `2.0`. Compare that with `/` on two integer operands.
 
 ## Common mistakes
 

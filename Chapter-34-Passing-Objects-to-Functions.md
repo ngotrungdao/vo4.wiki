@@ -8,15 +8,16 @@ A function can operate on a caller-owned object through a weak parameter.
 
 ## Syntax
 
-```vo4
+```meo
 void update(Note w_note, int64 v_score) { w_note?.v_score = v_score; }
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class ConChó {
     int64 v_tuổi;
     ConChó w_bạn;
@@ -52,7 +53,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -74,7 +75,7 @@ Class and interface parameters use w_. Results can explicitly use weak Type. A w
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Functions#value-and-weak-parameters). Return a weak view of a caller-owned object from a function. Continue using the view while the caller's owner remains in scope. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/05_weak_references).
+Continue with [the extended examples and rules](Functions#value-and-weak-parameters). Return a weak view of a caller-owned object from a function. Continue using the view while the caller's owner remains in scope. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/05_weak_references).
 
 ## Common mistakes
 

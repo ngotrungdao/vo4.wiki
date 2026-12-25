@@ -8,16 +8,17 @@ A list is an ordered sequence with zero-based indexing and dynamic capacity.
 
 ## Syntax
 
-```vo4
+```meo
 List<int64> s_scores = new List<int64>();
 s_scores.add(8);
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     List<string> s_names = new List<string>();
     s_names.add("Bình");
@@ -30,7 +31,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -50,7 +51,7 @@ Value slots copy values. Weak entries expire automatically. Embedded entries own
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Collections-by-Example#list-of-values). Reserve capacity before appending and compare `capacity()` with `count()`. Repeat with a weak list and observe how automatic removal affects its size. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/29_list_insert).
+Continue with [the extended examples and rules](Collections-by-Example#list-of-values). Reserve capacity before appending and compare `capacity()` with `count()`. Repeat with a weak list and observe how automatic removal affects its size. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/29_list_insert).
 
 ## Common mistakes
 

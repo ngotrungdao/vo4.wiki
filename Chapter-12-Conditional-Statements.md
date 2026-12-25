@@ -14,9 +14,10 @@ if (condition) { ... } else if (other) { ... } else { ... }
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     int64 v_số_bánh_kẹo = 50;
     int64 v_lượng_người = 33;
@@ -26,7 +27,7 @@ void main() {
     } else if (v_số_bánh_kẹo < v_lượng_người) {
         print("Mỗi người nhận tối đa một chiếc.");
     } else {
-        int64 v_mỗi_người = v_số_bánh_kẹo : v_lượng_người;
+        int64 v_mỗi_người = v_số_bánh_kẹo / v_lượng_người;
         int64 v_còn_lại = v_số_bánh_kẹo % v_lượng_người;
         print(`Mỗi người nhận ${v_mỗi_người} chiếc, còn lại ${v_còn_lại} chiếc.`);
     }
@@ -48,7 +49,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -70,7 +71,7 @@ Conditions must be Boolean. Check safety prerequisites before operations that ca
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Control-Flow-and-Operators#choose-a-branch-with-if-else-if-and-else). Rewrite a choice among closed enum members using a switch expression. Add a member to see an exhaustiveness check. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/03_control_flow).
+Continue with [the extended examples and rules](Control-Flow-and-Operators#choose-a-branch-with-if-else-if-and-else). Rewrite a choice among closed enum members using a switch expression. Add a member to see an exhaustiveness check. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/03_control_flow).
 
 ## Common mistakes
 

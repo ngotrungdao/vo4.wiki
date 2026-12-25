@@ -4,13 +4,13 @@
 
 A variable is named storage. Its declared type determines what it can hold. A variable's location determines where it is visible, and its prefix determines whether it holds a value, owns an object, or observes one.
 
-Each complete example has its own `main`. Save it in a separate UTF-8 `.vo4` file and run it using the [Tutorial](Tutorial).
+Each complete example has its own `main`. Save it in a separate UTF-8 `.meo` file and run it using the [Tutorial](Tutorial).
 
 ## Declare, initialize, assign, and read
 
 The declaration format is `Type prefix_name = expression;`. The initializer supplies the first value. A later assignment uses the existing name and can change the value within the declared type. An expression such as `v_count + 1` reads the variable without changing it.
 
-VO4 accepts Unicode identifiers in UTF-8 source. Keep the prefix in ASCII and choose a descriptive name. These are three independent variables, each naming a quantity.
+Meo accepts Unicode identifiers in UTF-8 source. Keep the prefix in ASCII and choose a descriptive name. These are three independent variables, each naming a quantity.
 
 | Language | Example | Meaning |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ VO4 accepts Unicode identifiers in UTF-8 source. Keep the prefix in ASCII and ch
 | English | `int64 v_quantity = 3;` | Quantity |
 | Vietnamese | `int64 v_số_lượng = 3;` | Quantity |
 
-Names are case-sensitive. Digits can follow the first character. Underscores can separate words. Lowercase `x` alone is the multiplication operator. See [Variables and Functions](Variables-and-Functions#variable-names-in-three-languages) for a working multilingual program.
+Names are case-sensitive. Digits can follow the first character. Underscores can separate words. Multiplication uses `*` and division uses `/`. See [Variables and Functions](Variables-and-Functions#variable-names-in-three-languages) for a working multilingual program.
 
 ## Four binding prefixes
 
@@ -48,15 +48,19 @@ A nested block can introduce locals. When it exits, its strong owners are destro
 
 ## Which types can I declare?
 
-There are five core built-in value types used by ordinary declarations. User-defined and parameterized types add to that set.
+Ordinary declarations use the implemented scalar types plus `string`. User-defined and parameterized types add to that set.
 
 | Core type | Holds | Default | Example |
 | --- | --- | --- | --- |
-| `int64` | Signed 64-bit whole number, from −2⁶³ through 2⁶³−1 | `0` | `int64 v_stock = 42;` |
+| `int8`, `int16`, `int32`, `int64` | Signed fixed-width whole numbers | `0` | `int64 v_stock = 42;` |
+| `uint8`, `uint16`, `uint32`, `uint64` | Unsigned fixed-width whole numbers | `0` | `uint8 v_byte = 7;` |
 | `float32` | 32-bit floating-point number | Zero | `float32 v_scale = 1.5;` |
 | `float64` | 64-bit floating-point number | Zero | `float64 v_rate = 0.125;` |
 | `bool` | Boolean value | `false` | `bool v_paid = true;` |
+| `char4` | One Unicode scalar | Type default | `char4 v_mark = 'ế';` |
 | `string` | Immutable UTF-8 text | Empty string | `string v_title = "Đơn hàng";` |
+
+Integer arithmetic on the fixed-width types is checked. There is no automatic numeric promotion.
 
 | Other type family | Use |
 | --- | --- |
@@ -68,7 +72,7 @@ There are five core built-in value types used by ordinary declarations. User-def
 | Callable alias | A callable signature for functions, closures, or bound methods |
 | `void` | Function result with no value |
 
-Integer widths used to declare an enum representation and types accepted by C interop have their own rules. See the [repository syntax reference](https://github.com/ngotrungdao/vo4/blob/main/docs/design/syntax.md).
+Integer widths used to declare an enum representation and types accepted by C interop have their own rules. See the [repository syntax reference](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/syntax.md).
 
 ## Defaults, null, and explicit conversion
 
@@ -76,7 +80,8 @@ A declaration without an initializer applies its type default where allowed. Nul
 
 Converting between declared numeric types may require an explicit method. Checked `try...` conversion methods return null on failure. Strict methods throw `ConversionError` when the conversion cannot represent the input under its rules.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     int64 v_count;
     bool v_paid;
@@ -91,7 +96,7 @@ void main() {
     print(v_discount ?? 5);
     v_count = v_count + 7;
     float64 v_measurement = v_count.toFloat64();
-    print(v_measurement : 2.0);
+    print(v_measurement / 2.0);
 }
 ```
 
@@ -110,7 +115,7 @@ true
 
 A cast changes the type through which you view an object. An explicit numeric conversion computes a value of another type. Neither changes the declared type of an existing variable. Store the result in a compatible variable or use it directly in an expression.
 
-| Goal | VO4 syntax | Result |
+| Goal | Meo syntax | Result |
 | --- | --- | --- |
 | Convert an integer to floating point | `v_count.toFloat64()` | A `float64`. Very large integers can lose precision |
 | Convert a float to an integer | `v_measurement.toInt64()` | An `int64`, truncated toward zero. Invalid input throws `ConversionError` |
@@ -122,10 +127,11 @@ A cast changes the type through which you view an object. An explicit numeric co
 
 ### Convert numeric values and parse text
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     int64 v_count = 7;
-    float64 v_measurement = v_count.toFloat64() : 2.0;
+    float64 v_measurement = v_count.toFloat64() / 2.0;
     print(v_measurement);
     print(v_measurement.toInt64());
     print((-3.5).toInt64());
@@ -148,11 +154,12 @@ true
 0
 ```
 
-Use numeric conversion methods on numbers and parsing methods on text. When calling a method on an integer literal, parenthesize it, as in `(42).toFloat64()`. See the [numeric conversion contract](https://github.com/ngotrungdao/vo4/blob/main/docs/design/syntax.md#numeric-conversions).
+Use numeric conversion methods on numbers and parsing methods on text. When calling a method on an integer literal, parenthesize it, as in `(42).toFloat64()`. See the [numeric conversion contract](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/syntax.md#numeric-conversions).
 
 ### Cast a managed object reference
 
-```vo4
+```meo
+import std.console { print };
 class Animal {}
 class Dog extends Animal {
     string sound() { return "woof"; }
@@ -193,7 +200,8 @@ Assigning the derived object to a compatible base-typed weak variable requires n
 
 After assigning one struct to another, changing the copy leaves the original intact. A weak class reference can see updates to the original object because both references access the same instance. Creating the observation does not extend its lifetime.
 
-```vo4
+```meo
+import std.console { print };
 struct Position {
     int64 v_column;
 }

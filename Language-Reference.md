@@ -1,8 +1,8 @@
-# VO4 Language Reference
+# Meo Language Reference
 
 [Home](Home) · [Tutorial](Tutorial)
 
-This page covers the core language implemented in `compiler/`. See the [repository syntax reference](https://github.com/ngotrungdao/vo4/blob/main/docs/design/syntax.md) for generics, exceptions, enums and switch, static members, callbacks, packages, native interop, and built-in modules.
+This page covers the core language implemented in `compiler/`. See the [repository syntax reference](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/syntax.md) for generics, exceptions, enums and switch, static members, callbacks, packages, native interop, and built-in modules.
 
 - [Source and types](#source-and-types)
 - [Expressions and control flow](#expressions-and-control-flow)
@@ -29,15 +29,17 @@ This page covers the core language implemented in `compiler/`. See the [reposito
 
 ## Source and types
 
-Save source files as UTF-8 with a `.vo4` extension. Identifiers are case-sensitive and can include letters such as `đ`, underscores, and digits after the first character. The standalone identifier `x` is reserved for multiplication. Use `//` for line comments and `/* ... */` for block comments. End declarations and simple statements with a semicolon. Braces delimit blocks.
+Save source files as UTF-8 with a `.meo` extension. Identifiers are case-sensitive and can include letters such as `đ`, underscores, and digits after the first character. Multiplication uses `*` and division uses `/`. Use `//` for line comments and `/* ... */` for block comments. End declarations and simple statements with a semicolon. Braces delimit blocks.
 
 | Type | Meaning |
 | --- | --- |
-| `int64` | Signed 64-bit integer |
+| `int8`, `int16`, `int32`, `int64` | Signed fixed-width integers |
+| `uint8`, `uint16`, `uint32`, `uint64` | Unsigned fixed-width integers |
 | `float32`, `float64` | Single- and double-precision floating point |
 | `bool` | `true` or `false` |
+| `char4` | One Unicode scalar |
 | `string` | Immutable UTF-8 text |
-| `T?` | Nullable form of a numeric, Boolean, string, enum, flags, or struct value |
+| `T?` | Nullable form of a scalar, string, enum, flags, or struct value |
 | `void` | Function or method with no result |
 | Struct name | Value copied on assignment and argument passing |
 | Class or interface name | Managed object type, with ownership determined by the declaration |
@@ -51,7 +53,7 @@ Binary operators appear below from highest to lowest precedence. Group expressio
 
 | Operators | Meaning |
 | --- | --- |
-| `x`, `:`, `%` | Multiply, divide, remainder |
+| `*`, `/`, `%` | Multiply, divide, remainder |
 | `+`, `-` | Add, subtract. `+` also concatenates strings |
 | `<`, `<=`, `>`, `>=` | Ordering comparisons |
 | `==`, `!=` | Equality comparisons |
@@ -59,7 +61,7 @@ Binary operators appear below from highest to lowest precedence. Group expressio
 | <code>&#124;&#124;</code> | Short-circuit logical OR |
 | `??` | Null coalescing |
 
-Unary `-` negates a number. Calls, member access, and indexing use `f(...)`, `receiver.member` or `receiver?.member`, and `collection[index]`. Integer arithmetic faults such as division by zero terminate the program with a diagnostic.
+Unary `-` negates a number. Calls, member access, and indexing use `f(...)`, `receiver.member` or `receiver?.member`, and `collection[index]`. Integer overflow, underflow, and division by zero are uncatchable arithmetic faults. The runtime cleans up and the process exits. Wrapping and saturating operations are not implemented.
 
 - `if (condition) { ... }` supports `else if` and `else`.
 - `while (condition) { ... }` repeats while its Boolean condition holds.
@@ -69,17 +71,18 @@ Unary `-` negates a number. Calls, member access, and indexing use `f(...)`, `re
 
 ## Functions and modules
 
-A program starts at `void main()`. Declare a function as a return type, name, parameter list, and body. The built-in `print(value)` writes a line. Use a template string to print multiple values on one line.
+A program starts at `void main()`. Declare a function as a return type, name, parameter list, and body. `print(value)` writes a line after `import std.console { print };`. Use a template string to print multiple values on one line.
 
 Positional arguments follow parameter order. A trailing brace group declares required named arguments, which callers address by their full parameter names.
 
-```vo4
+```meo
+import std.console { print };
 int64 score(int64 v_base, {int64 v_bonus}) {
     return v_base + v_bonus;
 }
 
 void main() {
-    print(score(7, v_bonus: 2));
+    print(score(7, v_bonus = 2));
 }
 ```
 
@@ -91,7 +94,7 @@ Pass multiple source files to the compiler to build one program. Files can also 
 | `import geometry as geo;` | `geo.area(6, 7)` |
 | `import geometry { Point, area };` | `Point(1, 2)` or `area(6, 7)` |
 
-For automatic loading on Windows, place imported modules in sibling directories under a common project root. For example, compiling `demo/app/main.vo4` lets the compiler find `demo/geometry/*.vo4` for an import of `geometry`. Each loaded source file declares its corresponding module.
+For automatic loading on Windows, place imported modules in sibling directories under a common project root. For example, compiling `demo/app/main.meo` lets the compiler find `demo/geometry/*.meo` for an import of `geometry`. Each loaded source file declares its corresponding module.
 
 ## Ownership and members
 
@@ -102,11 +105,11 @@ A prefix is part of the name and tells the compiler how to treat the binding.
 | Prefix | Where used | Semantics |
 | --- | --- | --- |
 | `v_` | Value locals, fields, and parameters | Holds a value |
-| `s_` | Managed locals | Owns an object created with `new` until the local scope exits |
+| `s_` | Managed locals and class static properties | Owns an object created with `new`. A local owner lasts until its scope exits. A static strong property is an isolate-owned root |
 | `w_` | Managed locals, fields, and parameters | Observes an object and becomes null when it dies |
 | `e_` | Managed fields | Owns an embedded child of the enclosing object |
 
-Strong locals are initialized with `new` and cannot be reassigned. Pass an object to a `w_` parameter to let the callee use it while its original owner retains ownership. Where an embedded child is assigned, use `new ClassName(...)` to create it or `null` to remove it. Replacing or removing a child destroys it and invalidates weak references to it.
+Strong locals and static strong properties are initialized with fresh construction and cannot be copied, moved, or reassigned. An eligible class can be copied into a new owner with `new Class.copy(source)`. That copy is a separate object. It does not transfer ownership. Pass an object to a `w_` parameter to let the callee use it while its original owner retains ownership. Where an embedded child is assigned, use `new ClassName(...)` to create it or `null` to remove it. Replacing or removing a child destroys it and invalidates weak references to it.
 
 Use `.` on a strong receiver, as in `s_note.v_title`. Use `?.` on weak and embedded receivers, as in `w_note?.v_title` or `s_parent.e_note?.v_title`. An absent receiver yields a null result for a value read and skips a member write. Normal class methods access their receiver as `this?.member`. Class constructors initialize it as `this.member`.
 
@@ -119,9 +122,10 @@ Prefix a private member name with an additional underscore, for example `_v_titl
 - Ordinary methods are nonvirtual. Mark a base method `virtual` and use `override` on a matching derived method to enable dynamic dispatch.
 - An `interface` declares method signatures. A class explicitly declares conformance with `implements InterfaceName`, or lists multiple interfaces separated by commas. Interface-typed weak references can observe implementing instances.
 - An `abstract class` may declare abstract methods. Concrete subclasses must implement inherited abstract methods. Interfaces and abstract classes cannot be constructed.
-- A `struct` is a value type. Its fields can hold values including strings, enums, and nested structs. See the [managed struct example](https://github.com/ngotrungdao/vo4/blob/main/examples/48_managed_structs/main.vo4) for strings and cleanup. Construct a struct with `Name(...)` using its constructor or the field-order initializer. Struct methods use `this.member`. A method that mutates the receiver requires writable storage.
+- A `struct` is a value type. Its fields can hold values including strings, enums, and nested structs. See the [managed struct example](https://github.com/ngotrungdao/meo/blob/deepseek_work/examples/48_managed_structs/main.meo) for strings and cleanup. Construct a struct with `Name(...)` using its constructor or the field-order initializer. Struct methods use `this.member`. A method that mutates the receiver requires writable storage.
 
-```vo4
+```meo
+import std.console { print };
 struct Point {
     int64 v_x;
     int64 v_y;
@@ -199,11 +203,11 @@ Value set elements use the same supported value types as map keys. `Set<weak T>`
 
 ## Compiler commands
 
-Use `--no-weak-sets` or `--no-weak-map-keys` to disable the respective types at compile time. Run `vo4c build` from a package directory to build a local package. See the [package example](https://github.com/ngotrungdao/vo4/tree/main/examples/53_local_packages).
+Use `--no-weak-sets` or `--no-weak-map-keys` to disable the respective types at compile time. Run `meo build` from a package directory to build a local package. See the [package example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/53_local_packages).
 
 ```text
-vo4c source.vo4 [more.vo4 ...]
-vo4c --emit-c source.vo4 [more.vo4 ...] [output.c]
+meo source.meo [more.meo ...]
+meo --emit-c source.meo [more.meo ...] [output.c]
 ```
 
-The first form builds an executable with the first source file's base name beside that source file. The second emits C and defaults to a `.c` file beside the first input when no output path is given. See the [repository samples](https://github.com/ngotrungdao/vo4/tree/main/examples) for more complete programs.
+The first form builds an executable with the first source file's base name beside that source file. The second emits C and defaults to a `.c` file beside the first input when no output path is given. Project commands are described in [Developer commands](Developer-Commands). See the [repository samples](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples) for more complete programs.

@@ -25,7 +25,8 @@ A derived constructor calls the base constructor with `super(arguments);` as its
 
 An override must match the base method's return type, parameter types, and visibility. A private method cannot be virtual. To reuse shared instance state, a base class can expose a protected field or method.
 
-```vo4
+```meo
+import std.console { print };
 class Item {
     protected string v_name;
 
@@ -52,7 +53,7 @@ class Book extends Item {
 }
 
 void main() {
-    Book s_book = new Book("VO4 Guide", 120);
+    Book s_book = new Book("Meo Guide", 120);
     Item w_item = s_book;
     print(w_item?.name());
     print(w_item?.label());
@@ -62,8 +63,8 @@ void main() {
 Expected output
 
 ```text
-VO4 Guide
-VO4 Guide: 120 pages
+Meo Guide
+Meo Guide: 120 pages
 ```
 
 ## Abstract classes
@@ -76,7 +77,8 @@ Declare signatures with `interface Name { Result method(...); }`. A class declar
 
 An interface-typed variable or parameter uses `w_`. Calls through it use `?.` and dispatch to the concrete implementation. The view expires when the owner destroys the object.
 
-```vo4
+```meo
+import std.console { print };
 interface Renderable {
     string render();
 }
@@ -126,9 +128,9 @@ unavailable
 
 ## Runtime type tests and casts
 
-Use `is Type` when a base view may refer to a more specific class. In a supported guarded branch, the compiler can narrow the weak reference to the tested type. `as? Type` returns a weak view or null when the target is absent or incompatible. An incompatible checked `as Type` cast raises `InvalidCastException`. Casts keep the original ownership and the resulting views can still expire. See the [object-casts sample](https://github.com/ngotrungdao/vo4/blob/main/examples/83_object_casts/main.vo4).
+Use `is Type` when a base view may refer to a more specific class. In a supported guarded branch, the compiler can narrow the weak reference to the tested type. `as? Type` returns a weak view or null when the target is absent or incompatible. An incompatible checked `as Type` cast raises `InvalidCastException`. Casts keep the original ownership and the resulting views can still expire. See the [object-casts sample](https://github.com/ngotrungdao/meo/blob/deepseek_work/examples/83_object_casts/main.meo).
 
-For parameterized hierarchies, see [generic inheritance](https://github.com/ngotrungdao/vo4/tree/main/examples/72_generic_inheritance), [abstract generic classes](https://github.com/ngotrungdao/vo4/tree/main/examples/73_abstract_generic_classes), and [generic interfaces](https://github.com/ngotrungdao/vo4/tree/main/examples/71_generic_interfaces).
+For parameterized hierarchies, see [generic inheritance](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/72_generic_inheritance), [abstract generic classes](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/73_abstract_generic_classes), and [generic interfaces](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/71_generic_interfaces).
 
 ## Common mistakes
 

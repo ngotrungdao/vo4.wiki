@@ -8,16 +8,17 @@ Managed objects form ownership trees. Observers refer to objects without keeping
 
 ## Syntax
 
-```vo4
+```meo
 Nút s_root = new Nút();
 Nút w_view = s_root;
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class Nút {
     int64 v_giá_trị;
     Nút e_con;
@@ -53,7 +54,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -77,7 +78,7 @@ Strong locals and static roots own objects. Embedded children are subordinate ow
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Add a weak back-reference from a child to its parent. Draw the ownership tree and show that the new edge adds an observation rather than an owning cycle. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/06_embedded).
+Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Add a weak back-reference from a child to its parent. Draw the ownership tree and show that the new edge adds an observation rather than an owning cycle. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/06_embedded).
 
 ## Common mistakes
 

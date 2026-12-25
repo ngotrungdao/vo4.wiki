@@ -8,16 +8,17 @@ A variable is named storage whose declared type controls what can be stored.
 
 ## Syntax
 
-```vo4
+```meo
 Type v_name = expression;
 v_name = another_expression;
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 string? tìm_tên(bool v_tìm_thấy) {
     if (v_tìm_thấy) {
         return `Mực`;
@@ -41,7 +42,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -64,7 +65,7 @@ Value bindings can be reassigned within their type. Strong owners bind to one fr
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Variables-and-Types). Observe an owner from a `w_` local, then reassign that weak local to a different owner. Compare this with an assignment between two `v_` locals. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/14_nullable_values).
+Continue with [the extended examples and rules](Variables-and-Types). Observe an owner from a `w_` local, then reassign that weak local to a different owner. Compare this with an assignment between two `v_` locals. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/14_nullable_values).
 
 ## Common mistakes
 

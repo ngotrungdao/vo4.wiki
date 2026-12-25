@@ -8,16 +8,17 @@ A set stores unique elements and supports membership and set algebra.
 
 ## Syntax
 
-```vo4
+```meo
 Set<string> s_names = new Set<string>();
 s_names.add("An");
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     Set<string> s_names = new Set<string>();
     print(s_names.add("Bình"));
@@ -32,7 +33,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -56,7 +57,7 @@ Value sets use value equality. Object sets use identity. Union, intersection, an
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Collections-by-Example#set-membership-and-set-operations). Compute the union of two sets into a third set, then reuse the destination for an intersection. Observe which values survive and in what order. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/42_sets).
+Continue with [the extended examples and rules](Collections-by-Example#set-membership-and-set-operations). Compute the union of two sets into a third set, then reuse the destination for an intersection. Observe which values survive and in what order. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/42_sets).
 
 ## Common mistakes
 

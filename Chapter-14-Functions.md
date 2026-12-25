@@ -8,26 +8,27 @@ A function names reusable behavior and declares its argument and return contract
 
 ## Syntax
 
-```vo4
+```meo
 int64 add(int64 v_left, int64 v_right) { return v_left + v_right; }
 ```
 
 ## Basic example
 
-Save as `main.vo4`.
+Save as `main.meo`.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     print(tổng(4));
     print(tổng(4, 5));
-    print(mô_tả(v_y: 20, v_x: 10));
+    print(mô_tả(v_y = 20, v_x = 10));
     print(giai_thừa(5));
 }
 ```
 
-Save as `tính_toán.vo4`.
+Save as `tính_toán.meo`.
 
-```vo4
+```meo
 int64 tổng(int64 v_số) {
     return v_số;
 }
@@ -42,12 +43,12 @@ string mô_tả({required int64 v_x, required int64 v_y}) {
 
 int64 giai_thừa(int64 v_n) {
     if (v_n == 0) { return 1; }
-    return v_n x giai_thừa(v_n - 1);
+    return v_n * giai_thừa(v_n - 1);
 }
 ```
 
 ```powershell
-& .\dist\vo4c.exe .\main.vo4 ".\tính_toán.vo4"
+& .\dist\meo.exe .\main.meo ".\tính_toán.meo"
 & .\main.exe
 ```
 
@@ -70,7 +71,7 @@ Value parameters copy. Weak parameters observe caller-owned objects. Top-level o
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Functions). Use a required named argument after a positional argument, then call it in a separate module through a public export. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/18_multiple_files).
+Continue with [the extended examples and rules](Functions). Use a required named argument after a positional argument, then call it in a separate module through a public export. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/18_multiple_files).
 
 ## Common mistakes
 

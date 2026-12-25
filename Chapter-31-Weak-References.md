@@ -8,16 +8,18 @@ A weak reference provides access while an object is alive and can become absent.
 
 ## Syntax
 
-```vo4
+```meo
+import std.console { print };
 Note w_note = s_note;
 print(w_note?.v_title ?? "expired");
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class ConChó {
     int64 v_tuổi;
     ConChó w_bạn;
@@ -53,7 +55,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -75,7 +77,7 @@ Use ?. even after a null check. Calls and argument evaluation can invalidate a r
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Evaluate a call that removes an embedded child while another expression uses a weak view. Trace the revalidation before the final access. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/05_weak_references).
+Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Evaluate a call that removes an embedded child while another expression uses a weak view. Trace the revalidation before the final access. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/05_weak_references).
 
 ## Common mistakes
 

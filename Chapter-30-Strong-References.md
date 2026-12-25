@@ -8,15 +8,16 @@ A strong binding is the single owner of an object and determines when it is dest
 
 ## Syntax
 
-```vo4
+```meo
 Note s_note = new Note();
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class ConChó {
     int64 v_tuổi;
     bool v_đã_tiêm_phòng;
@@ -43,7 +44,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -61,11 +62,11 @@ As the strong binding’s scope ends, the associated object becomes unavailable 
 
 ## Rules and restrictions
 
-Strong locals are initialized by fresh construction, are non-null, and cannot be copied or reassigned. Static strong roots clean up at shutdown.
+Strong locals are initialized by fresh construction, are non-null, and cannot be copied, moved, or reassigned. A class static strong property is the class-level ownership exception: it initializes lazily from fresh construction and is destroyed at isolate shutdown. `new Class.copy(source)` creates a separate owner for an eligible class. It does not move the source.
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Use a static strong root to keep a shared registry available across calls. Compare its lifetime with an equivalent local owner. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/04_classes).
+Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Use a static strong root to keep a shared registry available across calls. Compare its lifetime with an equivalent local owner. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/04_classes).
 
 ## Common mistakes
 

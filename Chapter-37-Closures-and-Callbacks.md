@@ -8,15 +8,16 @@ A callable value packages a function signature and, in a closure, captured state
 
 ## Syntax
 
-```vo4
+```meo
 alias Formatter = string Function(string);
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 alias Transform<T : value> = T Function(T);
 
 int64 increment(int64 v_value) {
@@ -52,7 +53,7 @@ void main() {
 
     int64 v_factor = 3;
     Transform<int64> s_multiply = (int64 v_value) {
-        return v_value x v_factor;
+        return v_value * v_factor;
     };
     v_factor = 10;
     print(apply(s_multiply, 7));
@@ -88,7 +89,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -115,7 +116,7 @@ Closures can copy permitted value captures. Bound instance callbacks observe the
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Advanced-Language-Features#closures-and-callbacks). Bind a method to a callable, leave its owner's scope, and handle the nullable result when invoking the stored callable. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/52_callbacks).
+Continue with [the extended examples and rules](Advanced-Language-Features#closures-and-callbacks). Bind a method to a callable, leave its owner's scope, and handle the nullable result when invoking the stored callable. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/52_callbacks).
 
 ## Common mistakes
 

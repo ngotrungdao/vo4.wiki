@@ -8,15 +8,16 @@ A class defines state and behavior for a managed object with identity.
 
 ## Syntax
 
-```vo4
+```meo
 ClassName s_instance = new ClassName();
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class ConChó {
     int64 v_tuổi;
     bool v_đã_tiêm_phòng;
@@ -43,7 +44,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -65,7 +66,7 @@ A strong local owns a fresh instance. Assign it to a weak variable to observe it
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Classes). Take a weak view of one of two strong-owned instances. Update that instance through a method and read the changed value from the view. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/04_classes).
+Continue with [the extended examples and rules](Classes). Take a weak view of one of two strong-owned instances. Update that instance through a method and read the changed value from the view. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/04_classes).
 
 ## Common mistakes
 

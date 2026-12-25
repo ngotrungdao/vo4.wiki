@@ -8,16 +8,17 @@ An embedded slot owns a fresh child or is empty.
 
 ## Syntax
 
-```vo4
+```meo
 s_root.e_child = new Node();
 s_root.e_child = null;
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class Nút {
     int64 v_giá_trị;
     Nút e_con;
@@ -53,7 +54,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -77,7 +78,7 @@ Construct directly in the slot. Replacement is staged and the previous child is 
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Make the replacement constructor throw a catchable exception. After the catch, check whether the earlier embedded child stayed installed. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/06_embedded).
+Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Make the replacement constructor throw a catchable exception. After the catch, check whether the earlier embedded child stayed installed. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/06_embedded).
 
 ## Common mistakes
 

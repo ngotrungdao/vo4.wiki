@@ -8,29 +8,31 @@ A first program shows the entry point, a literal, and a call to print.
 
 ## Syntax
 
-```vo4
-void main() { print("Hello, VO4!"); }
+```meo
+import std.console { print };
+void main() { print("Hello, Meo!"); }
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
-void main() { print("Hello, VO4!"); }
+```meo
+import std.console { print };
+void main() { print("Hello, Meo!"); }
 ```
 
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
 Expected output:
 
 ```text
-Hello, VO4!
+Hello, Meo!
 ```
 
 ## Behavior and semantics
@@ -39,7 +41,7 @@ The entry point runs once. `print` emits the literal and a newline.
 
 ## Rules and restrictions
 
-Save .vo4 files as UTF-8. Wrap text literals in double quotes and terminate the call with a semicolon.
+Save .meo files as UTF-8. Wrap text literals in double quotes and terminate the call with a semicolon.
 
 ## Advanced example
 

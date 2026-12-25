@@ -6,7 +6,8 @@ A class defines the shape and behavior of a managed object. Fields hold state, m
 
 ## Declare and instantiate a class
 
-```vo4
+```meo
+import std.console { print };
 class Account {
     int64 _v_balance;
 
@@ -54,7 +55,7 @@ The two declarations construct independent accounts. Each call uses its own rece
 | Static field | `static int64 v_reads = 0;` | Access through the class name |
 | Static method | `static int64 reads() { ... }` | Called through the class name without an instance receiver |
 
-Value fields start at their type defaults. A weak field starts absent. An embedded field starts empty and can receive a fresh child through a constructor expression. Replacing or clearing an embedded field destroys its previous child. A static field may also own a strong root. See [Ownership and Memory Safety](Ownership-and-Memory-Safety).
+Value fields start at their type defaults. A weak field starts absent. An embedded field starts empty and can receive a fresh child through a constructor expression. Replacing or clearing an embedded field destroys its previous child. A static field may also own a strong root with `static Node s_root = new Node();`. That root is isolate-local, initializes lazily, cannot be reassigned, and is destroyed at isolate shutdown. Instance object fields remain weak or embedded. See [Ownership and Memory Safety](Ownership-and-Memory-Safety).
 
 ## Member access
 
@@ -84,7 +85,8 @@ When a weak receiver is absent, a value-returning call through `?.` yields null 
 
 A static field belongs to the class. It can keep a count across calls without requiring any instance. Static methods use the class name to access static fields.
 
-```vo4
+```meo
+import std.console { print };
 class Registry {
     static int64 v_reads = 0;
 
@@ -109,7 +111,7 @@ Expected output
 2
 ```
 
-See the [static members sample](https://github.com/ngotrungdao/vo4/tree/main/examples/51_static_members) for a static strong owner and the [object-oriented worked examples](Object-Oriented-Programming) for private fields, constructors, and weak aliases.
+See the [static members sample](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/51_static_members) for a static strong owner and the [object-oriented worked examples](Object-Oriented-Programming) for private fields, constructors, and weak aliases.
 
 ## Class or struct?
 

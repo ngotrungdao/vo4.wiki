@@ -8,15 +8,16 @@ Compiler restrictions and generated runtime checks work together to avoid stale 
 
 ## Syntax
 
-```vo4
+```meo
 w_note?.v_title = compute_title(w_board);
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class Inventory {
     static List<string> s_products = new List<string>();
     static Map<string, int64> s_prices = new Map<string, int64>();
@@ -72,7 +73,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -96,7 +97,7 @@ The emitter must revalidate weak targets after potentially invalidating calls an
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Run the allocation-failure sweep and optional AddressSanitizer lane described in the reference. Compare their detection targets. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/91_static_collections).
+Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Run the allocation-failure sweep and optional AddressSanitizer lane described in the reference. Compare their detection targets. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/91_static_collections).
 
 ## Common mistakes
 

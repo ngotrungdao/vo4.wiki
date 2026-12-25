@@ -8,16 +8,17 @@ Visibility controls which code can access a member.
 
 ## Syntax
 
-```vo4
+```meo
 int64 _v_balance;
 protected int64 v_total;
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class ConChó {
     int64 _v_tuổi;
 
@@ -46,7 +47,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -67,7 +68,7 @@ The private underscore belongs to the member name. protected allows access in th
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Classes#member-access). Expose a protected method for derived classes while keeping the state it reads in a private field. Verify that external calls cannot bypass either visibility rule. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/09_class_methods).
+Continue with [the extended examples and rules](Classes#member-access). Expose a protected method for derived classes while keeping the state it reads in a private field. Verify that external calls cannot bypass either visibility rule. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/09_class_methods).
 
 ## Common mistakes
 

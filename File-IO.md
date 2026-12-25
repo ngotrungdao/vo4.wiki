@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Import `builtin.filesystem` to read and write files synchronously. Use the text API for ASCII or UTF-8 and the binary API when every byte must be preserved, such as in an image, archive, or legacy-encoded file.
+Import `std.filesystem` to read and write files synchronously. The older `builtin.filesystem` spelling still resolves to the same package. Use the text API for ASCII or UTF-8 and the binary API when every byte must be preserved, such as in an image, archive, or legacy-encoded file.
 
 ## Syntax
 
@@ -18,10 +18,10 @@ Import `builtin.filesystem` to read and write files synchronously. Use the text 
 
 ## Basic examples
 
-Save one example at a time as `file-lesson/demo/main.vo4` starting from your repository root. The directory `demo` matches `module demo;`. Replace `main.vo4` between examples instead of adding multiple files with separate `main` functions to the same module. Compile from the repository root, then run from the lesson directory so the relative output paths resolve there.
+Save one example at a time as `file-lesson/demo/main.meo` starting from your repository root. The directory `demo` matches `module demo;`. Replace `main.meo` between examples instead of adding multiple files with separate `main` functions to the same module. Compile from the repository root, then run from the lesson directory so the relative output paths resolve there.
 
 ```powershell
-& .\dist\vo4c.exe .\file-lesson\demo\main.vo4
+& .\dist\meo.exe .\file-lesson\demo\main.meo
 if ($LASTEXITCODE -eq 0) {
     Push-Location .\file-lesson
     try { & .\demo\main.exe } finally { Pop-Location }
@@ -32,13 +32,15 @@ if ($LASTEXITCODE -eq 0) {
 
 This uses only ASCII characters. ASCII bytes are also valid UTF-8, so the same text API handles both.
 
-```vo4
+```meo
 module demo;
-import builtin.filesystem as fs;
+
+import std.console { print };
+import std.filesystem as fs;
 
 void main() {
     try {
-        fs.writeText("ascii-example.txt", "Hello, VO4!");
+        fs.writeText("ascii-example.txt", "Hello, Meo!");
         string v_text = fs.readText("ascii-example.txt");
         print(v_text);
     } catch (fs.FileError v_error) {
@@ -51,16 +53,18 @@ void main() {
 Expected output
 
 ```text
-Hello, VO4!
+Hello, Meo!
 ```
 
 ### UTF-8 text
 
 Vietnamese accents and Japanese characters are written as UTF-8. Byte length and code-point count measure different things.
 
-```vo4
+```meo
 module demo;
-import builtin.filesystem as fs;
+
+import std.console { print };
+import std.filesystem as fs;
 
 void main() {
     try {
@@ -88,9 +92,11 @@ Chào Bình · こんにちは
 
 Use a fresh binary filename. This example writes four bytes, including zero and values that are not valid standalone UTF-8 bytes.
 
-```vo4
+```meo
 module demo;
-import builtin.filesystem as fs;
+
+import std.console { print };
+import std.filesystem as fs;
 
 void main() {
     try {
@@ -153,7 +159,7 @@ Binary offsets and lengths count bytes from zero. `readAt` fills the buffer from
 
 ## Advanced example
 
-Use `fs.saveText(path, text)` when replacing a text file through a staged temporary file and rename. Use `fs.readText(path, maxBytes)` when input size must stay bounded. See the [staged text save example](https://github.com/ngotrungdao/vo4/tree/main/examples/87_filesystem_save_text) and the [filesystem contract](https://github.com/ngotrungdao/vo4/blob/main/docs/design/syntax.md#built-in-filesystem).
+Use `fs.saveText(path, text)` when replacing a text file through a staged temporary file and rename. Use `fs.readText(path, maxBytes)` when input size must stay bounded. See the [staged text save example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/87_filesystem_save_text) and the [filesystem contract](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/syntax.md#built-in-filesystem).
 
 ## Common mistakes
 

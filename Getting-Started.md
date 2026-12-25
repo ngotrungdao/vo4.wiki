@@ -2,23 +2,24 @@
 
 [Tutorial](Tutorial) · [Home](Home) · [Language Reference](Language-Reference)
 
-VO4 is an experimental language for learning and building small compiled programs. Source code compiles to C, and managed objects use deterministic ownership. The examples below introduce the compiler, basic syntax, and the building blocks used throughout the course.
+Meo is an experimental language for learning and building small compiled programs. Source code compiles to C, and managed objects use deterministic ownership. The examples below introduce the compiler, basic syntax, and the building blocks used throughout the course.
 
 ## 1. Build the compiler on Windows
 
-From the [VO4 source repository](https://github.com/ngotrungdao/vo4), place a Windows TinyCC distribution in `tiny\`. The build expects `tcc.exe`, `libtcc.dll`, `include\`, `lib\`, and `COPYING`. The build script requires Python 3.8 or newer. Run it from the repository root in PowerShell.
+From the [Meo source repository](https://github.com/ngotrungdao/meo), place an LLVM/Clang/LLD bundle and a MinGW-w64 sysroot under `dist\`. The Windows layout expects `dist\llvm\bin\clang.exe`, `dist\llvm\bin\ld.lld.exe`, `dist\llvm\lib\`, `dist\mingw\include`, and `dist\mingw\lib`. The build script requires Python 3.8 or newer. Run it from the repository root in PowerShell.
 
 ```powershell
 python .\scripts\build.py
 ```
 
-The build puts `vo4c.exe` and its local TinyCC backend under `dist\`. Keep the backend alongside the compiler. For Linux commands and platform limitations, see the [platform support notes](https://github.com/ngotrungdao/vo4/blob/main/docs/implementation/platform-support.md).
+The build puts `meo.exe` beside `stdlib\`, `llvm\`, and `mingw\` under `dist\`. Keep the standard library and toolchain with the compiler. For Linux commands and platform limitations, see the [platform support notes](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/architecture/platform-support.md) and the [installation guide](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/guides/installation.md).
 
 ## 2. Write and run a program
 
-Save this as `hello.vo4` in the repository root using UTF-8.
+Save this as `hello.meo` in the repository root using UTF-8.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     string v_name = "Bình";
     print(`Chào ${v_name}!`);
@@ -26,17 +27,18 @@ void main() {
 ```
 
 ```powershell
-& .\dist\vo4c.exe .\hello.vo4
+& .\dist\meo.exe .\hello.meo
 if ($LASTEXITCODE -eq 0) { & .\hello.exe }
 ```
 
-The program prints `Chào Bình!`. Execution starts at `void main()`. Local value names use the `v_` prefix. Backtick strings evaluate expressions inside `${...}`, and `print` writes a line.
+The program prints `Chào Bình!`. Execution starts at `void main()`. Local value names use the `v_` prefix. Backtick strings evaluate expressions inside `${...}`. `print` comes from `std.console` and writes a line. A file that calls `print` imports it with `import std.console { print };`.
 
 ## Book checkout at the library
 
-Save the following program as `hello-en.vo4` in the repository root. The library lends three books and their checkout period is 14 days. Use UTF-8 encoding.
+Save the following program as `hello-en.meo` in the repository root. The library lends three books and their checkout period is 14 days. Use UTF-8 encoding.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     string v_josé_martí_library = "José Martí Library";
     int64 v_books = 3;
@@ -49,7 +51,7 @@ void main() {
 ### Build and run
 
 ```powershell
-& .\dist\vo4c.exe .\hello-en.vo4
+& .\dist\meo.exe .\hello-en.meo
 if ($LASTEXITCODE -eq 0) { & .\hello-en.exe }
 ```
 
@@ -68,11 +70,12 @@ Change the book count or the number of days, rebuild, and check both lines.
 
 ## 3. Add a function and a loop
 
-Replace the contents of `hello.vo4` with the following and rerun the same commands.
+Replace the contents of `hello.meo` with the following and rerun the same commands.
 
-```vo4
+```meo
+import std.console { print };
 int64 area(int64 v_width, int64 v_height) {
-    return v_width x v_height;
+    return v_width * v_height;
 }
 
 void main() {
@@ -92,11 +95,12 @@ width 3: area 9
 width 4: area 12
 ```
 
-A declaration puts the type before the name. VO4 uses `x` for multiplication, `:` for division, and `%` for remainder. A standalone lowercase `x` is reserved, so use a name such as `v_x` for a coordinate.
+A declaration puts the type before the name. Meo uses `*` for multiplication, `/` for division, and `%` for remainder. Integer overflow, underflow, and division by zero raise an uncatchable arithmetic fault.
 
 ## 4. Collect and look up values
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     List<string> s_names = new List<string>();
     s_names.add("Bình");
@@ -121,7 +125,8 @@ Lists preserve element order and use zero-based indexes. A value map lookup can 
 
 ## 5. Observe an object without owning it
 
-```vo4
+```meo
+import std.console { print };
 class Note {
     string v_title;
 
@@ -133,7 +138,7 @@ class Note {
 void main() {
     Note w_note;
     {
-        Note s_note = new Note("Learn VO4");
+        Note s_note = new Note("Learn Meo");
         w_note = s_note;
         print(w_note?.v_title ?? "expired");
     }
@@ -142,7 +147,7 @@ void main() {
 ```
 
 ```text
-Learn VO4
+Learn Meo
 expired
 ```
 
@@ -154,14 +159,16 @@ Create the following two files under `demo\`. Each module directory sits beside 
 
 ```text
 demo/
-  app/main.vo4
-  geometry/rectangle.vo4
+  app/main.meo
+  geometry/rectangle.meo
 ```
 
-In `demo/app/main.vo4`, import the module and call its exported function.
+In `demo/app/main.meo`, import the module and call its exported function.
 
-```vo4
+```meo
 module app;
+
+import std.console { print };
 import geometry;
 
 void main() {
@@ -169,18 +176,18 @@ void main() {
 }
 ```
 
-In `demo/geometry/rectangle.vo4`, mark the function `public` so the application can call it.
+In `demo/geometry/rectangle.meo`, mark the function `public` so the application can call it.
 
-```vo4
+```meo
 module geometry;
 
 public int64 area(int64 v_width, int64 v_height) {
-    return v_width x v_height;
+    return v_width * v_height;
 }
 ```
 
 ```powershell
-& .\dist\vo4c.exe .\demo\app\main.vo4
+& .\dist\meo.exe .\demo\app\main.meo
 if ($LASTEXITCODE -eq 0) { & .\demo\app\main.exe }
 ```
 

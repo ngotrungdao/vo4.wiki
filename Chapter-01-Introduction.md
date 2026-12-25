@@ -4,38 +4,40 @@
 
 ## Introduction
 
-A VO4 program is compiled to C, then the backend builds an executable. Managed objects follow deterministic ownership.
+A Meo program is compiled to C, then the backend builds an executable. Managed objects follow deterministic ownership.
 
 ## Syntax
 
-```vo4
+```meo
+import std.console { print };
 void main() { print("Hello"); }
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
-void main() { print("Hello, VO4!"); }
+```meo
+import std.console { print };
+void main() { print("Hello, Meo!"); }
 ```
 
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
 Expected output:
 
 ```text
-Hello, VO4!
+Hello, Meo!
 ```
 
 ## Behavior and semantics
 
-The compiler formats the value passed to `print` and appends a newline.
+`print` is imported from `std.console`. It formats the value and appends a newline.
 
 ## Rules and restrictions
 

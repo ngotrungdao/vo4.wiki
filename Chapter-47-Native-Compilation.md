@@ -4,34 +4,35 @@
 
 ## Introduction
 
-The compiler lowers VO4 to C and invokes a backend for executable builds.
+The compiler lowers Meo to C and invokes a backend for executable builds.
 
 ## Syntax
 
-```vo4
-vo4c source.vo4
-vo4c --emit-c source.vo4 output.c
+```meo
+meo source.meo
+meo --emit-c source.meo output.c
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
-void main() { print("Hello, VO4!"); }
+```meo
+import std.console { print };
+void main() { print("Hello, Meo!"); }
 ```
 
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
 Expected output:
 
 ```text
-Hello, VO4!
+Hello, Meo!
 ```
 
 ## Behavior and semantics
@@ -48,7 +49,7 @@ Continue with [the extended examples and rules](Native-Interoperability-and-Deve
 
 ## Common mistakes
 
-Pointing a Windows build at a Linux TinyCC distribution supplies the wrong backend.
+Pointing a Windows build at a Linux Clang without the matching sysroot supplies the wrong backend.
 
 ## Recommended usage
 

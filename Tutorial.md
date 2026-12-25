@@ -1,4 +1,4 @@
-# VO4 Language Tutorial
+# Meo Language Tutorial
 
 [Home](Home) · [Getting Started](Getting-Started) · [Language Reference](Language-Reference)
 
@@ -27,7 +27,7 @@ Follow the chapters in order or jump to a topic. Implemented chapters explain th
 
 ## Part III · Data Structures
 
-- **16. Arrays (planned)**. Fixed-size arrays in ordinary VO4 source are planned. Use [Lists](Chapter-17-Lists) for indexed sequences today.
+- **16. Arrays (planned)**. Fixed-size arrays in ordinary Meo source are planned. Use [Lists](Chapter-17-Lists) for indexed sequences today.
 - [17. Lists](Chapter-17-Lists)
 - [18. Sets](Chapter-18-Sets)
 - [19. Maps and Dictionaries](Chapter-19-Maps-and-Dictionaries)
@@ -63,25 +63,29 @@ Follow the chapters in order or jump to a topic. Implemented chapters explain th
 - [40. Imports and Modules](Chapter-40-Imports-and-Modules)
 - [40a. Packages](Chapter-40a-Packages)
 - [File I/O: ASCII, UTF-8, and binary files](File-IO)
+- [Standard library](Standard-Library)
+- [Developer commands](Developer-Commands)
 
 ## Part VII · Concurrency and Asynchronous Programming
 
-- **41. Asynchronous Programming (planned)**. Tasks, explicit async blocks, and await are planned.
-- **42. Atomic Blocks (planned)**. Non-suspending atomic blocks are planned.
-- **43. Isolates (planned)**. Independent heaps and isolate execution are planned.
-- **44. Channels (planned)**. Bounded FIFO channels and snapshot transfer are planned.
-- **45. Concurrency Safety (planned)**. Isolate termination, snapshot semantics, and restrictions on shared state remain design topics.
+- [41. Asynchronous Programming](Chapter-41-Asynchronous-Programming)
+- [42. Atomic Blocks](Chapter-42-Atomic-Blocks)
+- [43. Isolates](Chapter-43-Isolates)
+- [44. Channels](Chapter-44-Channels)
+- [45. Concurrency Safety](Chapter-45-Concurrency-Safety)
 
-See the [concurrency design](https://github.com/ngotrungdao/vo4/blob/main/docs/design/concurrency.md) and [implementation roadmap](https://github.com/ngotrungdao/vo4/blob/main/docs/roadmap.md).
+Worker migration remains planned. See the [concurrency design](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/concurrency.md) and [implementation roadmap](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/roadmap.md).
 
 ## Part VIII · Native Interoperability
 
 - [46. C Interoperability](Chapter-46-C-Interoperability)
+- [Exporting a Meo Library to C](C-Library-Exports)
 - [47. Native Compilation](Chapter-47-Native-Compilation)
 
 ## Part IX · Software Development
 
 - [48. Testing and Debugging](Chapter-48-Testing-and-Debugging)
+- [Developer commands: create, run, debug, and check](Developer-Commands)
 - [49. Performance](Chapter-49-Performance)
 
 ## Part X · Practical Projects
@@ -93,8 +97,8 @@ See the [concurrency design](https://github.com/ngotrungdao/vo4/blob/main/docs/d
 | Resource | Use it to find |
 | --- | --- |
 | [Language Reference](Language-Reference) | Language rules and method tables for strings and collections |
-| [Syntax and built-in APIs](https://github.com/ngotrungdao/vo4/blob/main/docs/design/syntax.md) | Detailed syntax decisions, conversions, built-in APIs, and platform-specific contracts |
-| [Master design specification](https://github.com/ngotrungdao/vo4/blob/main/docs/design/master-specification.md) | Broader language design and rationale |
-| [Ownership design](https://github.com/ngotrungdao/vo4/blob/main/docs/design/ownership.md) | Memory model, ownership, and cleanup rules |
-| [Compiler architecture](https://github.com/ngotrungdao/vo4/blob/main/docs/implementation/compiler.md) | Compiler phases and code generation |
-| [Runtime architecture](https://github.com/ngotrungdao/vo4/blob/main/docs/implementation/runtime.md) | Runtime memory design and verification |
+| [Syntax and built-in APIs](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/syntax.md) | Detailed syntax decisions, conversions, built-in APIs, and platform-specific contracts |
+| [Master design specification](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/master-specification.md) | Broader language design and rationale |
+| [Ownership design](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/ownership.md) | Memory model, ownership, and cleanup rules |
+| [Compiler architecture](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/architecture/compiler.md) | Compiler phases and code generation |
+| [Runtime architecture](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/architecture/runtime.md) | Runtime memory design and verification |

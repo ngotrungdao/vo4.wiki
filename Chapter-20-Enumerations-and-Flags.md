@@ -8,15 +8,16 @@ Enums model a closed set of named choices. Flags model combinations.
 
 ## Syntax
 
-```vo4
+```meo
 enum Status : uint8 { Pending = 1, Running, Done }
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 enum Status : uint8 {
     Pending = 1,
     Running,
@@ -48,7 +49,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -73,7 +74,7 @@ An enum switch can map every choice to a value. Checked conversions validate ext
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Strings-Enums-and-Structs#enumerations). Use a flags type for permissions and test membership after combining flags. Compare the result with choosing exactly one status in an ordinary enum. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/50_enums_and_switch).
+Continue with [the extended examples and rules](Strings-Enums-and-Structs#enumerations). Use a flags type for permissions and test membership after combining flags. Compare the result with choosing exactly one status in an ordinary enum. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/50_enums_and_switch).
 
 ## Common mistakes
 

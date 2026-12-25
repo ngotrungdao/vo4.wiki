@@ -8,16 +8,17 @@ Collection entries can copy values, observe live objects, or own fresh children.
 
 ## Syntax
 
-```vo4
+```meo
 List<weak Note> s_seen = new List<weak Note>();
 Map<string, embed Note> s_owned = new Map<string, embed Note>();
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class Inventory {
     static List<string> s_products = new List<string>();
     static Map<string, int64> s_prices = new Map<string, int64>();
@@ -73,7 +74,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -97,7 +98,7 @@ Weak entries auto-remove when their target expires. Embedded removal destroys th
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Collections-by-Example). Observe an embedded map value in both a weak set and a weak-value map. Removing the embedded entry should auto-remove both observations. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/91_static_collections).
+Continue with [the extended examples and rules](Collections-by-Example). Observe an embedded map value in both a weak set and a weak-value map. Removing the embedded entry should auto-remove both observations. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/91_static_collections).
 
 ## Common mistakes
 

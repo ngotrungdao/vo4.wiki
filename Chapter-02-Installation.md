@@ -4,7 +4,7 @@
 
 ## Introduction
 
-The Windows build uses Python 3.8 or newer and a host TinyCC distribution.
+The Windows build uses Python 3.8 or newer and a Clang/LLD toolchain with a MinGW-w64 sysroot.
 
 ## Syntax
 
@@ -14,50 +14,51 @@ python .\scripts\build.py
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
-void main() { print("Hello, VO4!"); }
+```meo
+import std.console { print };
+void main() { print("Hello, Meo!"); }
 ```
 
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
 Expected output:
 
 ```text
-Hello, VO4!
+Hello, Meo!
 ```
 
 ## Behavior and semantics
 
-The driver finds its bundled backend under `dist/` when producing the executable.
+The driver finds Clang, LLD, the MinGW sysroot, and `stdlib/` beside the compiler when producing the executable.
 
 ## Rules and restrictions
 
-Place tcc.exe, libtcc.dll, include/, lib/, and COPYING under tiny/. Keep the backend under dist/ with the compiler.
+Place `llvm/bin/clang.exe`, `llvm/bin/ld.lld.exe`, `llvm/lib/`, `mingw/include`, and `mingw/lib` under `dist/`. Keep `meo.exe` and `stdlib/` together.
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Getting-Started). For a Linux checkout use the repository’s experimental Linux build steps, which select a Linux backend with `--tcc` during setup and `VO4_TCC` when invoking the driver.
+Continue with [the extended examples and rules](Getting-Started). For a Linux checkout use the repository’s experimental Linux build steps, which select a Linux Clang with `--clang` and `MEO_CLANG` when invoking the driver.
 
 ## Common mistakes
 
-A missing tcc.exe or a WindowsApps Python alias can prevent the build. Check the actual Python and TinyCC paths.
+A missing `clang.exe` or a WindowsApps Python alias can prevent the build. Check the actual Python and Clang paths.
 
 ## Recommended usage
 
-Build from the repository root and keep the compiler and bundled backend together.
+Build from the repository root and keep the compiler, standard library, and bundled toolchain together.
 
 ## Exercises
 
-1. Build VO4, compile the sample, then locate both generated files.
+1. Build Meo, compile the sample, then locate both generated files.
 2. State the expected result before running your change. Record the actual output or compiler diagnostic.
 
 ## Summary
 
-A working toolchain includes the VO4 driver and its C backend.
+A working toolchain includes the Meo driver, its standard library, and the Clang backend.

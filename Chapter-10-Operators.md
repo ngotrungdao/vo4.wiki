@@ -8,18 +8,19 @@ Operators combine operands and group by precedence.
 
 ## Syntax
 
-```vo4
+```meo
 v_total + v_tax
 v_total - v_discount
-v_count x v_price
-v_total : v_count
+v_count * v_price
+v_total / v_count
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     int64 v_số_bánh_kẹo = 50;
     int64 v_lượng_người = 33;
@@ -29,7 +30,7 @@ void main() {
     } else if (v_số_bánh_kẹo < v_lượng_người) {
         print("Mỗi người nhận tối đa một chiếc.");
     } else {
-        int64 v_mỗi_người = v_số_bánh_kẹo : v_lượng_người;
+        int64 v_mỗi_người = v_số_bánh_kẹo / v_lượng_người;
         int64 v_còn_lại = v_số_bánh_kẹo % v_lượng_người;
         print(`Mỗi người nhận ${v_mỗi_người} chiếc, còn lại ${v_còn_lại} chiếc.`);
     }
@@ -51,7 +52,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -69,15 +70,15 @@ The quotient and remainder split a total into equal shares and leftovers.
 
 ## Rules and restrictions
 
-Multiplication, division, and remainder bind before addition and subtraction. Integer division truncates toward zero. Logical operators short-circuit. Flag operations have their own rules.
+Multiplication, division, and remainder bind before addition and subtraction. Integer division truncates toward zero. Integer overflow, underflow, and division by zero raise an uncatchable arithmetic fault after runtime cleanup. Wrapping and saturating operations are not implemented. Logical operators short-circuit. Flag operations have their own rules.
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Control-Flow-and-Operators). Use `v_people > 0 && v_candies % v_people == 0` to guard the remainder. Then run the expression with a zero divisor and verify that the guarded branch is skipped. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/03_control_flow).
+Continue with [the extended examples and rules](Control-Flow-and-Operators). Use `v_people > 0 && v_candies % v_people == 0` to guard the remainder. Then run the expression with a zero divisor and verify that the guarded branch is skipped. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/03_control_flow).
 
 ## Common mistakes
 
-Using * or / for VO4 multiplication or division is incorrect. Integer division by zero faults.
+Using `x` or `:` for multiplication or division is outdated syntax. Integer division by zero faults. A typed catch does not handle that fault.
 
 ## Recommended usage
 
@@ -90,4 +91,4 @@ Put grouping in parentheses when the intended evaluation order needs explanation
 
 ## Summary
 
-Use x and : for arithmetic and use parentheses to express intended grouping.
+Use `*` and `/` for arithmetic and use parentheses to express intended grouping.

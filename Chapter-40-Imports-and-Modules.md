@@ -8,7 +8,7 @@ A module groups top-level declarations under a name. An import makes declaration
 
 ## Syntax
 
-```vo4
+```meo
 module app;
 import geometry;
 import geometry as geo;
@@ -19,10 +19,12 @@ Write the module declaration first, then imports, then declarations. The first i
 
 ## Basic example
 
-Create `demo/app/main.vo4`:
+Create `demo/app/main.meo`:
 
-```vo4
+```meo
 module app;
+
+import std.console { print };
 import geometry as geo;
 import geometry { area };
 
@@ -32,20 +34,20 @@ void main() {
 }
 ```
 
-Create `demo/geometry/rectangle.vo4`:
+Create `demo/geometry/rectangle.meo`:
 
-```vo4
+```meo
 module geometry;
 
 public int64 area(int64 v_width, int64 v_height) {
-    return v_width x v_height;
+    return v_width * v_height;
 }
 ```
 
 From the Windows repository root, compile and run:
 
 ```powershell
-& .\dist\vo4c.exe .\demo\app\main.vo4
+& .\dist\meo.exe .\demo\app\main.meo
 & .\demo\app\main.exe
 ```
 
@@ -68,7 +70,7 @@ The source driver uses the entry file to find sibling module directories. Here `
 
 ## Advanced example
 
-The [selective imports example](https://github.com/ngotrungdao/vo4/tree/main/examples/20_imports) imports a struct, a class, and a function. It calls the same module through a qualifier and through directly imported names.
+The [selective imports example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/20_imports) imports a struct, a class, and a function. It calls the same module through a qualifier and through directly imported names.
 
 ## Common mistakes
 

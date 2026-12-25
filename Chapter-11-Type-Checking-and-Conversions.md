@@ -8,7 +8,7 @@ Declarations give variables explicit types. Conversions produce a value suitable
 
 ## Syntax
 
-```vo4
+```meo
 v_number.toFloat64()
 v_float.tryToInt64()
 w_base as? Derived
@@ -16,9 +16,10 @@ w_base as? Derived
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     int64 v_integer = "42".parseInt64();
     float32 v_single = v_integer.toFloat32();
@@ -50,7 +51,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -78,7 +79,7 @@ Numeric conversion, parsing, and object casts use different operations. A try co
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Variables-and-Types#casts-and-explicit-conversions). Test a base-typed reference with `is`, then compare an incompatible `as?` result with an incompatible strict `as` inside a typed catch. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/82_conversion_matrix).
+Continue with [the extended examples and rules](Variables-and-Types#casts-and-explicit-conversions). Test a base-typed reference with `is`, then compare an incompatible `as?` result with an incompatible strict `as` inside a typed catch. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/82_conversion_matrix).
 
 ## Common mistakes
 

@@ -8,15 +8,16 @@ A generic declaration describes reusable behavior over type arguments.
 
 ## Syntax
 
-```vo4
+```meo
 T identity<T : value>(T v_input) { return v_input; }
 ```
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 T identity<T : value>(T v_input) {
     T v_copy = v_input;
     return v_copy;
@@ -32,7 +33,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -53,7 +54,7 @@ A constraint limits compatible arguments. The compiler can infer an argument whe
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Functions#generic-functions-and-callable-values). Try a generic function constrained by `hashable` and call it with a supported set key. Compare it with a value constraint that accepts a broader set of data. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/43_generic_functions).
+Continue with [the extended examples and rules](Functions#generic-functions-and-callable-values). Try a generic function constrained by `hashable` and call it with a supported set key. Compare it with a value constraint that accepts a broader set of data. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/43_generic_functions).
 
 ## Common mistakes
 

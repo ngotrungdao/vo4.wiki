@@ -12,9 +12,10 @@ Collections are managed objects. A local declared with `s_` owns its collection.
 
 ## List of values
 
-Use `add` to append, `insertAt` to insert before a zero-based position, and `replaceAt` or index assignment to update an existing slot. `reserve` guarantees at least the requested capacity without increasing `count()`. `join` works on string lists. Run this to see the difference between removing at an index, removing the first match, and removing every match. See the [list method samples](https://github.com/ngotrungdao/vo4/tree/main/examples).
+Use `add` to append, `insertAt` to insert before a zero-based position, and `replaceAt` or index assignment to update an existing slot. `reserve` guarantees at least the requested capacity without increasing `count()`. `join` works on string lists. Run this to see the difference between removing at an index, removing the first match, and removing every match. See the [list method samples](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples).
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     List<string> s_names = new List<string>();
     print(s_names.isEmpty());
@@ -74,9 +75,10 @@ true
 
 ## Weak and embedded lists
 
-A weak list takes an existing object. When the owner goes out of scope, VO4 removes the entry automatically and later indices shift. `removeExpired()` is retained for compatibility and returns zero after automatic cleanup. Embedded lists take a fresh `new` expression for each addition, insertion, or replacement. Removing or replacing an embedded entry expires its observers. Object searches use identity. Adapted from the [weak list tests](https://github.com/ngotrungdao/vo4/blob/main/tests/fixtures/weak_lists.vo4) and [embedded list sample](https://github.com/ngotrungdao/vo4/tree/main/examples/30_embedded_list_insert).
+A weak list takes an existing object. When the owner goes out of scope, Meo removes the entry automatically and later indices shift. `removeExpired()` is retained for compatibility and returns zero after automatic cleanup. Embedded lists take a fresh `new` expression for each addition, insertion, or replacement. Removing or replacing an embedded entry expires its observers. Object searches use identity. Adapted from the [weak list tests](https://github.com/ngotrungdao/meo/blob/deepseek_work/tests/fixtures/weak_lists.meo) and [embedded list sample](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/30_embedded_list_insert).
 
-```vo4
+```meo
+import std.console { print };
 class Note {
     string v_title;
     constructor(string v_title) { this.v_title = v_title; }
@@ -124,9 +126,10 @@ replacement
 
 ## Value map
 
-Use `insert` when a key must be new. A duplicate key faults. Index assignment inserts a new key or updates an existing one. Missing lookups yield null, and `containsKey` tests whether an entry exists. Iterate with one binding for keys or two for key-value pairs. Entries retain insertion order when an existing value is updated. Adapted from the [value map](https://github.com/ngotrungdao/vo4/tree/main/examples/38_value_maps) and [pair iteration](https://github.com/ngotrungdao/vo4/tree/main/examples/41_map_pair_iteration) samples.
+Use `insert` when a key must be new. A duplicate key faults. Index assignment inserts a new key or updates an existing one. Missing lookups yield null, and `containsKey` tests whether an entry exists. Iterate with one binding for keys or two for key-value pairs. Entries retain insertion order when an existing value is updated. Adapted from the [value map](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/38_value_maps) and [pair iteration](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/41_map_pair_iteration) samples.
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     Map<string, int64> s_scores = new Map<string, int64>();
     print(s_scores.isEmpty());
@@ -169,9 +172,10 @@ true
 
 ## Weak and embedded maps
 
-When a weak value expires, VO4 automatically removes its entry. The key then reports as missing and `removeExpired()` returns zero. In an embedded map, `insert(key, new ...)` requires an absent key and `replace(key, new ...)` requires an existing key. Replacement destroys the old child. Adapted from the [weak map](https://github.com/ngotrungdao/vo4/tree/main/examples/39_weak_maps) and [embedded map](https://github.com/ngotrungdao/vo4/tree/main/examples/40_embedded_maps) samples.
+When a weak value expires, Meo automatically removes its entry. The key then reports as missing and `removeExpired()` returns zero. In an embedded map, `insert(key, new ...)` requires an absent key and `replace(key, new ...)` requires an existing key. Replacement destroys the old child. Adapted from the [weak map](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/39_weak_maps) and [embedded map](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/40_embedded_maps) samples.
 
-```vo4
+```meo
+import std.console { print };
 class Note {
     string v_title;
     constructor(string v_title) { this.v_title = v_title; }
@@ -216,9 +220,10 @@ true
 
 ## Set membership and set operations
 
-Use `add`, `contains`, and `remove` to work with individual elements. The three operations write to a destination set. Union includes either input, intersection includes common elements, and difference keeps elements of the receiver that are absent from the other input. Each operation replaces the contents of the destination, which can also be an input. This example uses a separate destination so you can compare all three results using the same inputs. Adapted from the [set tests](https://github.com/ngotrungdao/vo4/blob/main/tests/fixtures/sets.vo4).
+Use `add`, `contains`, and `remove` to work with individual elements. The three operations write to a destination set. Union includes either input, intersection includes common elements, and difference keeps elements of the receiver that are absent from the other input. Each operation replaces the contents of the destination, which can also be an input. This example uses a separate destination so you can compare all three results using the same inputs. Adapted from the [set tests](https://github.com/ngotrungdao/meo/blob/deepseek_work/tests/fixtures/sets.meo).
 
-```vo4
+```meo
+import std.console { print };
 void main() {
     Set<string> s_left = new Set<string>();
     Set<string> s_right = new Set<string>();
@@ -275,9 +280,9 @@ true
 
 ## More collection forms
 
-- [Static collections](https://github.com/ngotrungdao/vo4/blob/main/examples/91_static_collections/main.vo4) shows static roots, owning sets, weak sets, and automatic cleanup when an observed object is removed.
-- [Nullable collections](https://github.com/ngotrungdao/vo4/blob/main/examples/92_nullable_collections/main.vo4) shows null value keys, set elements, and list entries.
-- [Weak-key maps](https://github.com/ngotrungdao/vo4/blob/main/tests/fixtures/dual_weak_maps.vo4) demonstrates identity keys and maps with both weak keys and weak values.
+- [Static collections](https://github.com/ngotrungdao/meo/blob/deepseek_work/examples/91_static_collections/main.meo) shows static roots, owning sets, weak sets, and automatic cleanup when an observed object is removed.
+- [Nullable collections](https://github.com/ngotrungdao/meo/blob/deepseek_work/examples/92_nullable_collections/main.meo) shows null value keys, set elements, and list entries.
+- [Weak-key maps](https://github.com/ngotrungdao/meo/blob/deepseek_work/tests/fixtures/dual_weak_maps.meo) demonstrates identity keys and maps with both weak keys and weak values.
 
 ## Common mistakes
 

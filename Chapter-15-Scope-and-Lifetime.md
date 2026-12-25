@@ -8,7 +8,7 @@ Scope determines name visibility. An owner’s scope also determines when its ob
 
 ## Syntax
 
-```vo4
+```meo
 {
     Note s_note = new Note();
     w_note = s_note;
@@ -17,9 +17,10 @@ Scope determines name visibility. An owner’s scope also determines when its ob
 
 ## Basic example
 
-Save this complete program as `lesson.vo4` in your working directory.
+Save this complete program as `lesson.meo` in your working directory.
 
-```vo4
+```meo
+import std.console { print };
 class ConChó {
     int64 v_tuổi;
     ConChó w_bạn;
@@ -55,7 +56,7 @@ void main() {
 From the Windows repository root with the source saved there:
 
 ```powershell
-& .\dist\vo4c.exe .\lesson.vo4
+& .\dist\meo.exe .\lesson.meo
 if ($LASTEXITCODE -eq 0) { & .\lesson.exe }
 ```
 
@@ -77,7 +78,7 @@ A nested block can create short-lived owners. A weak reference outside it remain
 
 ## Advanced example
 
-Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Return a weak view of an object whose strong owner is local to the function. After return, test the view against null. The course's basic program uses the [repository example](https://github.com/ngotrungdao/vo4/tree/main/examples/05_weak_references).
+Continue with [the extended examples and rules](Ownership-and-Memory-Safety). Return a weak view of an object whose strong owner is local to the function. After return, test the view against null. The course's basic program uses the [repository example](https://github.com/ngotrungdao/meo/tree/deepseek_work/examples/05_weak_references).
 
 ## Common mistakes
 

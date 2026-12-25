@@ -2,24 +2,25 @@
 
 [Home](Home) · [Language Reference](Language-Reference#ownership-and-members) · [Collections by Example](Collections-by-Example)
 
-A use-after-free happens when code accesses an object after its storage has been freed. A double free happens when code releases the same allocation twice. VO4's managed-object model prevents these at the language level through a single owner, automatic cleanup, and checked weak access. The compiler and its generated C runtime must implement those rules together.
+A use-after-free happens when code accesses an object after its storage has been freed. A double free happens when code releases the same allocation twice. Meo's managed-object model prevents these at the language level through a single owner, automatic cleanup, and checked weak access. The compiler and its generated C runtime must implement those rules together.
 
 ## What the compiler enforces
 
 | Binding | Lifetime rule |
 | --- | --- |
 | `s_` local | Owns a freshly constructed object until the enclosing scope exits. A strong owner cannot be copied, moved, or reassigned. |
-| Static `s_` property | Owns a static root that initializes lazily and is cleaned up at shutdown. |
+| Static `s_` property | Owns an isolate-local root. It initializes lazily from fresh construction, cannot be reassigned, and is destroyed at isolate shutdown. |
 | `e_` field or embedded collection entry | Owns a child constructed directly in that slot. Removal, replacement, or destruction of its parent destroys the child. |
 | `w_` reference | Observes an object without keeping it alive. It can be passed to a function or returned as a weak reference. Access uses `?.` even after an explicit null check. |
 
-Only the owner controls destruction. Ordinary VO4 code observes expiration through weak references and cannot explicitly free a managed object. A missing or expired weak receiver yields null for a read and skips field writes or method calls. For examples of compiler rejection, see the [owner reassignment test](https://github.com/ngotrungdao/vo4/blob/main/tests/fixtures/reject_owner_reassignment.vo4) and the [embedded transfer test](https://github.com/ngotrungdao/vo4/blob/main/tests/fixtures/reject_embedded_transfer.vo4).
+Only the owner controls destruction. Ordinary Meo code observes expiration through weak references and cannot explicitly free a managed object. A missing or expired weak receiver yields null for a read and skips field writes or method calls. For examples of compiler rejection, see the [owner reassignment test](https://github.com/ngotrungdao/meo/blob/deepseek_work/tests/fixtures/reject_owner_reassignment.meo) and the [embedded transfer test](https://github.com/ngotrungdao/meo/blob/deepseek_work/tests/fixtures/reject_embedded_transfer.meo).
 
 ## What happens when an embedded object is removed
 
-Save this as a UTF-8 `.vo4` file and compile it as shown in the [Tutorial](Tutorial).
+Save this as a UTF-8 `.meo` file and compile it as shown in the [Tutorial](Tutorial).
 
-```vo4
+```meo
+import std.console { print };
 class Note {
     string v_title;
     constructor(string v_title) { this.v_title = v_title; }
@@ -57,7 +58,7 @@ The board owns the note. Clearing the embedded field destroys it, invalidates th
 - **Invalidate observers before reclamation.** Weak handles refer to control blocks. When an owned subtree is destroyed, invalidate its targets before releasing object storage. An old weak handle must stay expired even if a later allocation reuses the object's address.
 - **Revalidate after potentially invalidating calls.** In `w_note?.v_title = update_board(s_board);`, the call can remove the note. Preserve the weak handle across argument or right-hand-side evaluation, then resolve it again immediately before the write. If it expired, skip the write and clean up any temporary values.
 
-These rules are described in the [ownership design](https://github.com/ngotrungdao/vo4/blob/main/docs/design/ownership.md) and implemented across [C code generation](https://github.com/ngotrungdao/vo4/tree/main/compiler/src/codegen/c) and the [object runtime](https://github.com/ngotrungdao/vo4/blob/main/compiler/runtime/object_runtime.h).
+These rules are described in the [ownership design](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/ownership.md) and implemented across [C code generation](https://github.com/ngotrungdao/meo/tree/deepseek_work/compiler/src/codegen/c) and the [object runtime](https://github.com/ngotrungdao/meo/blob/deepseek_work/runtime/memory/object_runtime.h).
 
 ## Checking the compiler and runtime
 
@@ -68,13 +69,13 @@ python .\tests\harness\run.py
 python .\tests\harness\run_asan_tests.py
 ```
 
-The allocation probe detects unknown and duplicate frees, tracks live allocations, and injects allocation failures to exercise cleanup paths. The optional MSVC AddressSanitizer suite instruments generated C to detect invalid memory accesses. Its `VO4_RUNTIME_VALIDATE` checks weak-reference counts against tracked weak slots. These checks provide regression coverage. A compiler or runtime bug can still violate the language rules. See the [runtime verification notes](https://github.com/ngotrungdao/vo4/blob/main/docs/implementation/runtime.md) and [test instructions](https://github.com/ngotrungdao/vo4#build-on-windows).
+The allocation probe detects unknown and duplicate frees, tracks live allocations, and injects allocation failures to exercise cleanup paths. The optional MSVC AddressSanitizer suite instruments generated C to detect invalid memory accesses. Its `MEO_RUNTIME_VALIDATE` checks weak-reference counts against tracked weak slots. These checks provide regression coverage. A compiler or runtime bug can still violate the language rules. See the [runtime verification notes](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/architecture/runtime.md) and the [installation and test guide](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/guides/installation.md).
 
-Native C code called through `unsafe` must honor its own ownership contracts. A function that receives a borrowed `NativeResource` handle must leave it open and finish using it before returning. An owned `NativeResource.close()` can be called repeatedly from VO4, with the release function invoked once. See the [native resource contract](https://github.com/ngotrungdao/vo4/blob/main/docs/design/syntax.md#initial-c-interoperability-milestone).
+Native C code called through `unsafe` must honor its own ownership contracts. A function that receives a borrowed `NativeResource` handle must leave it open and finish using it before returning. An owned `NativeResource.close()` can be called repeatedly from Meo, with the release function invoked once. See the [native resource contract](https://github.com/ngotrungdao/meo/blob/deepseek_work/docs/language/syntax.md#initial-c-interoperability-milestone).
 
 ## Common mistakes
 
-Copying a strong owner into another owning slot is rejected. A null check on a weak reference still requires `?.` on the next access.
+Copying a strong owner into another owning slot is rejected. Managed objects cannot be moved, returned as owners, or reparented. Use a weak observation, an embedded child, or `new Class.copy(source)` when an eligible class needs a separate copy. A null check on a weak reference still requires `?.` on the next access.
 
 ## Recommended usage
 
